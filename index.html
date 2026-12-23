@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122e27">
+<meta name="robots" content="noindex,nofollow">
+<title>Eine Botschaft vom Wichtel</title>
+<style>
+:root{color-scheme:dark;--cream:#fff3dc;--gold:#e7c68c;--green:#112e26;--muted:#c5d0c3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px 18px;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(ellipse at 50% 20%,#284b3c 0,#142f28 45%,#091e1a 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-20px;background:#fff9e9;border-radius:50%;width:var(--size);height:var(--size);left:var(--x);opacity:var(--opacity);animation:fall var(--time) linear infinite;animation-delay:var(--delay)}
+@keyframes fall{to{transform:translate(45px,110vh)}}
+.card{position:relative;width:min(100%,430px);padding:50px 28px 32px;text-align:center;border:1px solid #d6b77d70;border-radius:230px 230px 20px 20px;background:linear-gradient(145deg,#24473d,#142f28 65%);box-shadow:0 25px 80px #06120d80,inset 0 0 0 7px #e7c68c0b}
+.art{height:150px;position:relative;margin:0 auto 22px;width:180px}
+.star{position:absolute;top:0;left:50%;transform:translateX(-50%);color:var(--gold);font-size:33px;text-shadow:0 0 25px #f8d88a9c}
+.tree{position:absolute;left:50%;top:33px;transform:translateX(-50%);width:100px;height:110px}
+.tree b{position:absolute;left:50%;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(135deg,#9aa88a,#476c53 60%,#315441);height:54px}
+.tree b:nth-child(1){width:54px;top:0;z-index:3}.tree b:nth-child(2){width:80px;top:25px;z-index:2}.tree b:nth-child(3){width:108px;top:51px;z-index:1}
+.tree:after{content:'';position:absolute;left:46px;bottom:-3px;width:8px;height:15px;background:#987957;border-radius:2px}
+.twinkle{position:absolute;color:var(--gold);font-size:17px}.t1{left:10px;top:42px}.t2{right:12px;top:67px}.t3{left:25px;top:110px;font-size:10px}.t4{right:29px;top:11px;font-size:13px}
+.ornament{position:absolute;border-radius:50%;width:7px;height:7px;background:#f0d7a1;box-shadow:0 0 8px #f9ddb8;z-index:4}
+.tag{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,8.5vw,47px);letter-spacing:-.04em;line-height:1.04;margin:0 0 16px}
+.intro{font-size:17px;line-height:1.55;color:var(--muted);max-width:275px;margin:0 auto 27px}
+button{border:0;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}
+.play{min-height:60px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:100px;color:#21382b;background:linear-gradient(110deg,#f6dfad,#d5ab66);box-shadow:0 7px 25px #071a1466;transition:transform .2s,filter .2s}
+.play:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.play:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:4px}
+#symbol{font-size:19px;width:22px;display:inline-block}
+.status{min-height:36px;font:13px/1.5 system-ui,sans-serif;color:var(--muted);margin:13px 0 4px}
+.progress{width:100%;accent-color:var(--gold);margin:8px 0 0;cursor:pointer}
+.progress:disabled{opacity:.5;cursor:default}
+.time{display:flex;justify-content:space-between;font:11px/1.5 system-ui,sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.divider{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;margin:26px auto 15px;width:80%}
+.divider:before,.divider:after{content:'';height:1px;background:#b9a37255;flex:1}
+.sign{font-size:17px;font-style:italic;color:var(--gold);margin:0}
+@media(prefers-reduced-motion:reduce){.snow i{animation:none;top:var(--static)}.play{transition:none}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main class="card">
+<div class="art" aria-hidden="true">
+<span class="star">✦</span><span class="twinkle t1">✧</span><span class="twinkle t2">✧</span><span class="twinkle t3">✦</span><span class="twinkle t4">✧</span>
+<div class="tree"><b></b><b></b><b></b><i class="ornament" style="top:30px;left:48px"></i><i class="ornament" style="top:54px;left:31px"></i><i class="ornament" style="top:72px;left:68px"></i><i class="ornament" style="top:91px;left:25px"></i><i class="ornament" style="top:94px;left:55px"></i></div>
+</div>
+<p class="tag">Post vom Nordpol</p>
+<h1>Eine Botschaft<br>vom Wichtel</h1>
+<p class="intro">Pssst … dein geheimer Wichtel hat dir etwas zu erzählen.</p>
+<audio id="audio" src="./wichtel.mp3" preload="auto" autoplay></audio>
+<button class="play" id="play" type="button"><span id="symbol" aria-hidden="true">▶</span><span id="action">Botschaft anhören</span></button>
+<p class="status" id="status" role="status">Die Botschaft wird geladen …</p>
+<input class="progress" id="progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Wiedergabeposition" disabled>
+<div class="time"><span id="elapsed">0:00</span><span id="duration">–:––</span></div>
+<div class="divider" aria-hidden="true">✦</div>
+<p class="sign">Frohe Weihnachten!<br>Dein geheimer Wichtel</p>
+<noscript><p>JavaScript ist deaktiviert. <a href="./wichtel.mp3">Botschaft direkt öffnen.</a></p></noscript>
+</main>
+<script>
+const audio=document.getElementById('audio'),btn=document.getElementById('play'),action=document.getElementById('action'),symbol=document.getElementById('symbol'),status=document.getElementById('status'),progress=document.getElementById('progress'),elapsed=document.getElementById('elapsed'),duration=document.getElementById('duration');
+const format=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'–:––';
+function update(){
+  const playing=!audio.paused&&!audio.ended;
+  action.textContent=playing?'Pause':audio.ended?'Noch einmal anhören':audio.currentTime>0?'Weiter anhören':'Botschaft anhören';
+  symbol.textContent=playing?'Ⅱ':audio.ended?'↻':'▶';
+  elapsed.textContent=format(audio.currentTime);
+  duration.textContent=format(audio.duration);
+  progress.disabled=!(Number.isFinite(audio.duration)&&audio.duration>0);
+  if(!progress.disabled)progress.value=audio.currentTime/audio.duration*100;
+}
+async function start(){
+  try{await audio.play();}
+  catch(e){status.textContent=audio.error?'Die Botschaft konnte nicht geladen werden.':'Tippe auf den goldenen Knopf, um deine Überraschung zu hören.';update();}
+}
+btn.addEventListener('click',()=>{if(!audio.paused&&!audio.ended){audio.pause();}else{if(audio.ended)audio.currentTime=0;start();}});
+audio.addEventListener('playing',()=>{status.textContent='Deine Weihnachtsbotschaft wird abgespielt.';update();});
+audio.addEventListener('pause',()=>{if(!audio.ended)status.textContent='Wiedergabe pausiert.';update();});
+audio.addEventListener('ended',()=>{status.textContent='Schöne Weihnachten und bis bald!';update();});
+audio.addEventListener('error',()=>{status.textContent='Die Audiodatei fehlt oder konnte nicht geladen werden.';update();});
+['loadedmetadata','durationchange','timeupdate'].forEach(event=>audio.addEventListener(event,update));
+progress.addEventListener('input',()=>{if(!progress.disabled)audio.currentTime=Number(progress.value)*audio.duration/100;});
+const snow=document.querySelector('.snow');
+for(let i=0;i<32;i++){const flake=document.createElement('i');flake.style.cssText='--x:'+Math.random()*100+'%;--size:'+(1+Math.random()*3)+'px;--opacity:'+(0.15+Math.random()*0.5)+';--time:'+(9+Math.random()*18)+'s;--delay:-'+Math.random()*30+'s;--static:'+Math.random()*100+'%';snow.appendChild(flake);}
+update();start();
+</script>
+</body>
+</html>
